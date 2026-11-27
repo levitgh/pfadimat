@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5d3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pfadi-Mat">
+<title>Pfadi-Mat · Materiallager</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8 92 88H8z' fill='%232f5d3a'/%3E%3Cpath d='M50 40 66 88H34z' fill='%23f3efe4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 92 88H8z" fill="currentColor"/><path d="M50 40 66 88H34z" fill="var(--bg)"/></svg>
+    <span>Pfadi-Mat</span>
+  </a>
+  <div class="top-right">
+    <span id="sync" class="sync" title="Speicherstatus"></span>
+    <button id="lockBtn" class="btn small"></button>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#/" data-tab="uebersicht">Übersicht</a>
+  <a href="#/kaputt" data-tab="kaputt">Kaputt-Liste</a>
+  <a href="#/scans" data-tab="scans">Scans</a>
+  <a href="#/verlauf" data-tab="verlauf">Verlauf</a>
+</nav>
+<main id="app"><p class="muted center pad">Lade Material…</p></main>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
