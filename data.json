@@ -1,0 +1,2691 @@
+{
+ "version": 1,
+ "stand": "2026-11-28T00:01:35",
+ "elemente": [
+  {
+   "id": "mj1",
+   "code": "MJ1",
+   "name": "MJ1",
+   "typ": "Jurte",
+   "notiz": "Auf der Prüfliste 11/26 komplett durchgestrichen – prüfen, ob MJ1 noch im Bestand ist",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Ganzdach",
+     "info": "6 tlg.",
+     "status": "??",
+     "makel": "Knöpfe abgerissen, Brandlöcher, Ösen rausgefallen",
+     "datum": "10.10.26",
+     "ort": "In Reperation",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Doppelbahn",
+     "info": "Maß: aa x bb m",
+     "status": "??",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Doppelbahn",
+     "info": "Maß: aa x bb m",
+     "status": "??",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "Doppelbahn",
+     "info": "Maß: aa x bb m",
+     "status": "??",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Doppelbahn",
+     "info": "Maß: aa x bb m",
+     "status": "??",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    },
+    {
+     "label": "f",
+     "typ": "Einzelbahn",
+     "info": "Maß: aa x bb m",
+     "status": "??",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p6",
+     "menge": ""
+    },
+    {
+     "label": "g",
+     "typ": "Einzelbahn",
+     "info": "Maß: aa x bb m",
+     "status": "??",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p7",
+     "menge": ""
+    },
+    {
+     "label": "h",
+     "typ": "Einzelbahn",
+     "info": "Maß: aa x bb m",
+     "status": "??",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p8",
+     "menge": ""
+    },
+    {
+     "label": "i",
+     "typ": "Einzelbahn",
+     "info": "Maß: aa x bb m",
+     "status": "??",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p9",
+     "menge": ""
+    },
+    {
+     "label": "j",
+     "typ": "Drachen",
+     "info": "",
+     "status": "??",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p10",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [],
+   "dach": "Dachart: Ganzdach (6 tlg.)"
+  },
+  {
+   "id": "j1-alt",
+   "code": "J1 (alt)",
+   "name": "Jurte 1 (alt)",
+   "typ": "Jurte",
+   "notiz": "veraltet; gesamte Jurte mal auslüften; keine Punkte, evtl. neu beschriften",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "d II",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p6",
+     "menge": ""
+    },
+    {
+     "label": "f",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p7",
+     "menge": ""
+    },
+    {
+     "label": "g",
+     "typ": "",
+     "info": "Dach ✓",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p8",
+     "menge": ""
+    },
+    {
+     "label": "h",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p9",
+     "menge": ""
+    },
+    {
+     "label": "i",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p10",
+     "menge": ""
+    },
+    {
+     "label": "j",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p11",
+     "menge": ""
+    },
+    {
+     "label": "k",
+     "typ": "",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Schimmel (morgen mal sehen)",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p12",
+     "menge": ""
+    },
+    {
+     "label": "L",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p13",
+     "menge": ""
+    },
+    {
+     "label": "m",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p14",
+     "menge": ""
+    },
+    {
+     "label": "n",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p15",
+     "menge": ""
+    },
+    {
+     "label": "o",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p16",
+     "menge": ""
+    },
+    {
+     "label": "p",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p17",
+     "menge": ""
+    },
+    {
+     "label": "q",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p18",
+     "menge": ""
+    },
+    {
+     "label": "r",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p19",
+     "menge": ""
+    },
+    {
+     "label": "s",
+     "typ": "",
+     "info": "",
+     "status": "kaputt",
+     "makel": "vielleicht Schimmel",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p20",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [],
+   "dach": "Dach: ✓ (g)"
+  },
+  {
+   "id": "j2",
+   "code": "J2",
+   "name": "Jurte 2",
+   "typ": "Jurte",
+   "notiz": "g gibt es nicht",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Knopf fehlt",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    },
+    {
+     "label": "f",
+     "typ": "",
+     "info": "",
+     "status": "kaputt",
+     "makel": "mehrere Mini-Löcher",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p6",
+     "menge": ""
+    },
+    {
+     "label": "h",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p7",
+     "menge": ""
+    },
+    {
+     "label": "i",
+     "typ": "",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Riss",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p8",
+     "menge": ""
+    },
+    {
+     "label": "j",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p9",
+     "menge": ""
+    },
+    {
+     "label": "k",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p10",
+     "menge": ""
+    },
+    {
+     "label": "L",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p11",
+     "menge": ""
+    },
+    {
+     "label": "m",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p12",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [],
+   "dach": "Dachart: Dach aus 6 Dreiecken; Dach: ✓"
+  },
+  {
+   "id": "j2-te",
+   "code": "J2 TE",
+   "name": "Jurte 2 Theater-Erweiterung",
+   "typ": "Jurte",
+   "notiz": "Theater-Erweiterung (für J2) – Lesung unsicher; Kaputt-Spalte leer",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    },
+    {
+     "label": "f",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p6",
+     "menge": ""
+    },
+    {
+     "label": "g",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p7",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [],
+   "dach": ""
+  },
+  {
+   "id": "j3",
+   "code": "J3",
+   "name": "Jurte 3",
+   "typ": "Jurte",
+   "notiz": "Dreiecksdach, entweder zu wenig Dach oder Seiten; 12 Vierecksbahnen, 6 Dreiecksbahnen",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Dreiecksbahn",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Loch und Riss",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Dreiecksbahn",
+     "info": "",
+     "status": "kaputt",
+     "makel": "angerissen an Schlaufe",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "nicht in der Kiste (Scan 11/26)",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Dreiecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "nicht in der Kiste (Scan 11/26)",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d²",
+     "typ": "Dreiecksbahn",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Schlaufe abgerissen",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "nicht in der Kiste (Scan 11/26)",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Dreiecksbahn",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Loch",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "nicht in der Kiste (Scan 11/26)",
+     "id": "p5",
+     "menge": ""
+    },
+    {
+     "label": "f",
+     "typ": "Dreiecksbahn",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Loch (ca. 1 cm)",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "nicht in der Kiste (Scan 11/26)",
+     "id": "p6",
+     "menge": ""
+    },
+    {
+     "label": "g",
+     "typ": "Dreiecksbahn",
+     "info": "auf S. 4 als „Drache“ geführt",
+     "status": "heil",
+     "makel": "Loch, Riss – nicht gefunden",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "nicht in der Kiste (Scan 11/26)",
+     "id": "p7",
+     "menge": ""
+    },
+    {
+     "label": "h",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p8",
+     "menge": ""
+    },
+    {
+     "label": "i",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p9",
+     "menge": ""
+    },
+    {
+     "label": "j",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p10",
+     "menge": ""
+    },
+    {
+     "label": "k",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Knopf fehlt",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p11",
+     "menge": ""
+    },
+    {
+     "label": "L",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p12",
+     "menge": ""
+    },
+    {
+     "label": "m",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p13",
+     "menge": ""
+    },
+    {
+     "label": "n",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p14",
+     "menge": ""
+    },
+    {
+     "label": "o",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p15",
+     "menge": ""
+    },
+    {
+     "label": "p",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p16",
+     "menge": ""
+    },
+    {
+     "label": "q²",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p17",
+     "menge": ""
+    },
+    {
+     "label": "r",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p18",
+     "menge": ""
+    },
+    {
+     "label": "s",
+     "typ": "Vierecksbahn",
+     "info": "",
+     "status": "heil",
+     "makel": "bemalt (Pfila 26) – ist gut",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p19",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [],
+   "dach": "Dachart: Dreiecksdach; Dach: ✓ (g)"
+  },
+  {
+   "id": "j4",
+   "code": "J4",
+   "name": "Jurte 4",
+   "typ": "Jurte",
+   "notiz": "5 Doppelplanen",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Doppelplane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Doppelplane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Doppelplane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Doppelplane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "f",
+     "typ": "Doppelplane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    },
+    {
+     "label": "g",
+     "typ": "Halbdach",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Loch",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p6",
+     "menge": ""
+    },
+    {
+     "label": "h",
+     "typ": "Halbdach",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p7",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [],
+   "dach": "Dachart: 2 Halbdächer; Dach: ✓"
+  },
+  {
+   "id": "j5",
+   "code": "J5",
+   "name": "Jurte 5",
+   "typ": "Jurte",
+   "notiz": "Ganzdach, Dach hat keinen Buchstaben",
+   "planen": [
+    {
+     "label": "(kein Buchstabe)",
+     "typ": "Ganzdach",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "a",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p6",
+     "menge": ""
+    },
+    {
+     "label": "f",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p7",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [],
+   "dach": "Dachart: Ganzdach; Dach: ✗"
+  },
+  {
+   "id": "j6",
+   "code": "J6",
+   "name": "Jurte 6",
+   "typ": "Jurte",
+   "notiz": "",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Halbdach",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Halbdach",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Doppelplane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "4 Knöpfe fehlen",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "Doppelplane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "6 Knöpfe fehlen",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Doppelplane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "5 Knöpfe fehlen",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    },
+    {
+     "label": "f",
+     "typ": "Doppelplane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "8 Knöpfe fehlen",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p6",
+     "menge": ""
+    },
+    {
+     "label": "g",
+     "typ": "Einzelplane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p7",
+     "menge": ""
+    },
+    {
+     "label": "h",
+     "typ": "Einzelplane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p8",
+     "menge": ""
+    },
+    {
+     "label": "i",
+     "typ": "Einzelplane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p9",
+     "menge": ""
+    },
+    {
+     "label": "j",
+     "typ": "Doppelplane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "4 Knöpfe fehlen",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p10",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [],
+   "dach": "Dachart: 2 Halbdächer (a, b); Dach: ✗"
+  },
+  {
+   "id": "s1",
+   "code": "S1",
+   "name": "S1",
+   "typ": "Sonstiges",
+   "notiz": "",
+   "planen": [
+    {
+     "label": "(Ganzdach)",
+     "typ": "Ganzdach",
+     "info": "",
+     "status": "kaputt",
+     "makel": "2 Löcher",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "a",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p6",
+     "menge": ""
+    },
+    {
+     "label": "f",
+     "typ": "",
+     "info": "",
+     "status": "kaputt",
+     "makel": "1 Knopf fehlt",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p7",
+     "menge": ""
+    },
+    {
+     "label": "g",
+     "typ": "",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p8",
+     "menge": ""
+    },
+    {
+     "label": "h",
+     "typ": "",
+     "info": "",
+     "status": "kaputt",
+     "makel": "1 Knopf fehlt",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p9",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [],
+   "dach": "Dachart: Ganzdach"
+  },
+  {
+   "id": "k1",
+   "code": "K1",
+   "name": "Kohte 1",
+   "typ": "Kohte",
+   "notiz": "",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Drache",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [
+    {
+     "id": "z1",
+     "name": "Kästchen",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z2",
+     "name": "Drache passt",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z3",
+     "name": "T-Eisen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z4",
+     "name": "Tampen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z5",
+     "name": "Flöcke",
+     "soll": "8",
+     "status": "fehlt",
+     "notiz": ""
+    },
+    {
+     "id": "z6",
+     "name": "Seil",
+     "soll": "1",
+     "status": "da",
+     "notiz": ""
+    }
+   ],
+   "dach": ""
+  },
+  {
+   "id": "k2",
+   "code": "K2",
+   "name": "Kohte 2",
+   "typ": "Kohte",
+   "notiz": "",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "Riss",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Plane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Loch, Riss, Schlaufe aufgerissen, andere Schlaufe neu ersetzen",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Drache",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [
+    {
+     "id": "z1",
+     "name": "Kästchen",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z2",
+     "name": "Drache passt",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z3",
+     "name": "T-Eisen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z4",
+     "name": "Tampen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z5",
+     "name": "Flöcke",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z6",
+     "name": "Seil",
+     "soll": "1",
+     "status": "da",
+     "notiz": ""
+    }
+   ],
+   "dach": ""
+  },
+  {
+   "id": "k3",
+   "code": "K3",
+   "name": "Kohte 3",
+   "typ": "Kohte",
+   "notiz": "auf Prüfliste 11/26 abgehakt",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Plane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "1 Loch (medium)",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "Plane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "1 Loch (medium)",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Drache",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [
+    {
+     "id": "z1",
+     "name": "Kästchen",
+     "soll": "",
+     "status": "??",
+     "notiz": "?☐"
+    },
+    {
+     "id": "z2",
+     "name": "Drache passt",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z3",
+     "name": "T-Eisen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z4",
+     "name": "Tampen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z5",
+     "name": "Flöcke",
+     "soll": "8",
+     "status": "fehlt",
+     "notiz": ""
+    },
+    {
+     "id": "z6",
+     "name": "Seil",
+     "soll": "1",
+     "status": "da",
+     "notiz": ""
+    }
+   ],
+   "dach": ""
+  },
+  {
+   "id": "k4",
+   "code": "K4",
+   "name": "Kohte 4",
+   "typ": "Kohte",
+   "notiz": "auf Prüfliste 11/26 abgehakt",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Plane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "1 Öse fehlt",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Drache",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [
+    {
+     "id": "z1",
+     "name": "Kästchen",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z2",
+     "name": "Drache passt",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z3",
+     "name": "T-Eisen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z4",
+     "name": "Tampen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z5",
+     "name": "Flöcke",
+     "soll": "8",
+     "status": "??",
+     "notiz": "✓ ✗"
+    },
+    {
+     "id": "z6",
+     "name": "Seil",
+     "soll": "1",
+     "status": "da",
+     "notiz": ""
+    }
+   ],
+   "dach": ""
+  },
+  {
+   "id": "k5",
+   "code": "K5",
+   "name": "Kohte 5",
+   "typ": "Kohte",
+   "notiz": "",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Drache",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [
+    {
+     "id": "z1",
+     "name": "Kästchen",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z2",
+     "name": "Drache passt",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z3",
+     "name": "T-Eisen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z4",
+     "name": "Tampen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z5",
+     "name": "Flöcke",
+     "soll": "8",
+     "status": "fehlt",
+     "notiz": ""
+    },
+    {
+     "id": "z6",
+     "name": "Seil",
+     "soll": "1",
+     "status": "da",
+     "notiz": ""
+    }
+   ],
+   "dach": ""
+  },
+  {
+   "id": "k6",
+   "code": "K6",
+   "name": "Kohte 6",
+   "typ": "Kohte",
+   "notiz": "auf Prüfliste 11/26 abgehakt",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Plane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Öse fehlt",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "Plane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "1 Loch (sehr klein)",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Drache",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [
+    {
+     "id": "z1",
+     "name": "Kästchen",
+     "soll": "",
+     "status": "??",
+     "notiz": "?☐"
+    },
+    {
+     "id": "z2",
+     "name": "Drache passt",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z3",
+     "name": "T-Eisen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z4",
+     "name": "Tampen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z5",
+     "name": "Flöcke",
+     "soll": "8",
+     "status": "??",
+     "notiz": "✓ ✗"
+    },
+    {
+     "id": "z6",
+     "name": "Seil",
+     "soll": "1",
+     "status": "da",
+     "notiz": ""
+    }
+   ],
+   "dach": ""
+  },
+  {
+   "id": "k7",
+   "code": "K7",
+   "name": "Kohte 7",
+   "typ": "Kohte",
+   "notiz": "auf Prüfliste 11/26 abgehakt",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Drache",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [
+    {
+     "id": "z1",
+     "name": "Kästchen",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z2",
+     "name": "Drache passt",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z3",
+     "name": "T-Eisen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z4",
+     "name": "Tampen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z5",
+     "name": "Flöcke",
+     "soll": "8",
+     "status": "fehlt",
+     "notiz": ""
+    },
+    {
+     "id": "z6",
+     "name": "Seil",
+     "soll": "1",
+     "status": "da",
+     "notiz": ""
+    }
+   ],
+   "dach": ""
+  },
+  {
+   "id": "k8",
+   "code": "K8",
+   "name": "Kohte 8",
+   "typ": "Kohte",
+   "notiz": "",
+   "planen": [
+    {
+     "label": "a",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Drache",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [
+    {
+     "id": "z1",
+     "name": "Kästchen",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z2",
+     "name": "Drache passt",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z3",
+     "name": "T-Eisen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z4",
+     "name": "Tampen",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z5",
+     "name": "Flöcke",
+     "soll": "8",
+     "status": "fehlt",
+     "notiz": ""
+    },
+    {
+     "id": "z6",
+     "name": "Seil",
+     "soll": "1",
+     "status": "da",
+     "notiz": ""
+    }
+   ],
+   "dach": ""
+  },
+  {
+   "id": "k9",
+   "code": "K9",
+   "name": "Kohte 9",
+   "typ": "Kohte",
+   "notiz": "",
+   "planen": [
+    {
+     "label": "A",
+     "typ": "Plane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "Knopf fehlt",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "kein Loch",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "c",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "kein Loch",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "d",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "kein Loch",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "label": "e",
+     "typ": "Drache",
+     "info": "",
+     "status": "kaputt",
+     "makel": "zwei Abspannseile",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p5",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [
+    {
+     "id": "z1",
+     "name": "Kästchen",
+     "soll": "",
+     "status": "??",
+     "notiz": ""
+    },
+    {
+     "id": "z2",
+     "name": "Drache passt",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z3",
+     "name": "T-Eisen",
+     "soll": "8",
+     "status": "da",
+     "notiz": "8"
+    },
+    {
+     "id": "z4",
+     "name": "Tampen",
+     "soll": "8",
+     "status": "fehlt",
+     "notiz": "ohne"
+    },
+    {
+     "id": "z5",
+     "name": "Flöcke",
+     "soll": "8",
+     "status": "da",
+     "notiz": "8"
+    },
+    {
+     "id": "z6",
+     "name": "Seil",
+     "soll": "1",
+     "status": "fehlt",
+     "notiz": "ohne Seile"
+    }
+   ],
+   "dach": ""
+  },
+  {
+   "id": "k10",
+   "code": "K10",
+   "name": "Kohte 10",
+   "typ": "Kohte",
+   "notiz": "S. 6: „K10 3 Planen“; „7.1 Öse fehlt“ (Bezug unklar); 7.1 Öse fehlt (Bezug unklar); auf Prüfliste 11/26 abgehakt",
+   "planen": [
+    {
+     "label": "a (10a)",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p1",
+     "menge": ""
+    },
+    {
+     "label": "b (10b)",
+     "typ": "Plane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "1 Öse fehlt",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p2",
+     "menge": ""
+    },
+    {
+     "label": "(ohne Punkt)",
+     "typ": "Plane",
+     "info": "",
+     "status": "heil",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "",
+     "id": "p3",
+     "menge": ""
+    },
+    {
+     "label": "c (10c)",
+     "typ": "Plane",
+     "info": "",
+     "status": "kaputt",
+     "makel": "1 Öse fehlt, Schlaufe gerissen",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "Zuordnung aus Handschrift unsicher – bitte prüfen",
+     "id": "p4",
+     "menge": ""
+    },
+    {
+     "id": "p5",
+     "label": "Drache",
+     "typ": "Drache",
+     "info": "",
+     "status": "kaputt",
+     "makel": "1 Loch",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "Scan 11/26",
+     "menge": ""
+    }
+   ],
+   "zubehoer": [
+    {
+     "id": "z1",
+     "name": "Kästchen",
+     "soll": "",
+     "status": "??",
+     "notiz": ""
+    },
+    {
+     "id": "z2",
+     "name": "Drache passt",
+     "soll": "",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z3",
+     "name": "T-Eisen",
+     "soll": "8",
+     "status": "??",
+     "notiz": ""
+    },
+    {
+     "id": "z4",
+     "name": "Tampen",
+     "soll": "8",
+     "status": "fehlt",
+     "notiz": "ohne"
+    },
+    {
+     "id": "z5",
+     "name": "Flöcke",
+     "soll": "8",
+     "status": "da",
+     "notiz": ""
+    },
+    {
+     "id": "z6",
+     "name": "Seil",
+     "soll": "1",
+     "status": "fehlt",
+     "notiz": "ohne"
+    }
+   ],
+   "dach": ""
+  },
+  {
+   "id": "werkzeug",
+   "code": "W",
+   "name": "Werkzeug",
+   "typ": "Werkzeug",
+   "notiz": "",
+   "planen": [
+    {
+     "id": "p1",
+     "label": "Klappspaten",
+     "menge": "4",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p2",
+     "label": "Fuchsschwanz",
+     "menge": "2",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p3",
+     "label": "Bügelsäge",
+     "menge": "3",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p4",
+     "label": "Zieheisen",
+     "menge": "1",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p5",
+     "label": "Schlosserhammer",
+     "menge": "2",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p6",
+     "label": "Klappsäge / Astsäge",
+     "menge": "1",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p7",
+     "label": "Maßband 15 m",
+     "menge": "1",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p8",
+     "label": "Gummihammer",
+     "menge": "1",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p9",
+     "label": "Gummiaufsatz Fäustel",
+     "menge": "1",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "Lesung unsicher"
+    },
+    {
+     "id": "p10",
+     "label": "Astschere",
+     "menge": "1",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p11",
+     "label": "Multifunktionsbeil",
+     "menge": "2",
+     "typ": "",
+     "info": "mit Schutz",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p12",
+     "label": "Multifunktionsbeil",
+     "menge": "1",
+     "typ": "",
+     "info": "ohne Schutz",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p13",
+     "label": "Beil",
+     "menge": "5",
+     "typ": "",
+     "info": "mit Schutz",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p14",
+     "label": "Beil",
+     "menge": "3",
+     "typ": "",
+     "info": "ohne Schutz",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p15",
+     "label": "Axt",
+     "menge": "2",
+     "typ": "",
+     "info": "mit Schutz",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p16",
+     "label": "Axt",
+     "menge": "2",
+     "typ": "",
+     "info": "ohne Schutz",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p17",
+     "label": "Winkel mit Anschlag",
+     "menge": "1",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": ""
+    },
+    {
+     "id": "p18",
+     "label": "Rolle Sch…seil",
+     "menge": "1",
+     "typ": "",
+     "info": "",
+     "status": "",
+     "makel": "",
+     "datum": "",
+     "ort": "",
+     "bemerkung": "Handschrift unleserlich"
+    }
+   ],
+   "zubehoer": [],
+   "dach": ""
+  }
+ ],
+ "protokoll": [
+  {
+   "t": "2026-11-28T00:01:35",
+   "wer": "Import",
+   "text": "Excel „Materialbuch Stamm“ importiert und handschriftliche Notizen der Scans übernommen"
+  }
+ ]
+}
