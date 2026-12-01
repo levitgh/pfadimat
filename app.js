@@ -6,8 +6,13 @@
 const CFG = { owner: 'levitgh', repo: 'pfadimat', branch: 'daten', dataPath: 'data.json', cfgPath: 'config.json' };
 const API = `https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/`;
 const STATUS = ['heil', 'kaputt', '??'];
+const ALL_ST = ['heil', 'kaputt', 'in Reparatur', 'ausgeliehen', 'Lager', '??'];
 const ZSTATUS = ['da', 'fehlt', '??'];
-const TYPEN = ['Kohte', 'Jurte', 'Sonstiges', 'Werkzeug'];
+const TYPEN = ['Kohte', 'Jurte', 'Sonderbahnen', 'Werkzeug', 'Gestrichen'];
+const PLURAL = { Kohte: 'Kohten', Jurte: 'Jurten', Sonderbahnen: 'Sonderbahnen', Werkzeug: 'Werkzeug', Gestrichen: 'Gestrichen / aussortiert' };
+const AUFB = ['', 'Holz', 'Zarges', 'Metall', 'Sonstiges'];
+const counted = (e) => e.typ !== 'Werkzeug' && e.typ !== 'Gestrichen';
+const bahnWort = (e) => (e.typ === 'Kohte' ? 'Planen' : e.typ === 'Werkzeug' ? 'Werkzeug' : 'Bahnen');
 const SCANS = [
   { src: 'scans/seite-1.jpg', titel: 'Seite 1', inhalt: 'MJ1 (durchgestrichen), Jurte 1 (alt) a–p' },
   { src: 'scans/seite-2.jpg', titel: 'Seite 2', inhalt: 'J1 q–s, Jurte 2, J2 TE, Jurte 3 b–h' },
@@ -16,7 +21,7 @@ const SCANS = [
   { src: 'scans/seite-5.jpg', titel: 'Seite 5', inhalt: 'Kohte 5 d – Kohte 10' },
 ];
 const SCAN_OF = { MJ1: [1], 'J1 (alt)': [1, 2], J2: [2], 'J2 TE': [2], J3: [2, 3], J4: [3], J5: [3], J6: [3, 4], S1: [4],
-  K1: [4], K2: [4], K3: [4], K4: [4], K5: [4, 5], K6: [5], K7: [5], K8: [5], K9: [5], K10: [5] };
+  'K1 (alt)': [4], K2: [4], K3: [4], K4: [4], K5: [4, 5], K6: [5], K7: [5], K8: [5], K9: [5], K10: [5] };
 
 const S = {
   data: null, sha: null, token: null, readOnlySource: false,
@@ -27,7 +32,11 @@ const S = {
 /* ---------- Helfer ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const cls = (st) => (st === '??' || !st ? 'unk' : st);
+const cls = (st) => (st === 'kaputt' ? 'kaputt' : st === '??' || !st ? 'unk' : 'heil');
+const today = () => new Date().toLocaleDateString('sv-SE');
+const fmtDate = (d) => (/^\d{4}-\d\d-\d\d$/.test(d || '') ? d.slice(8, 10) + '.' + d.slice(5, 7) + '.' + d.slice(2, 4) : d || '');
+const offen = (p) => !!(S.data?.pruefrunde && p.status && p.status !== '??' && (!p.geprueft || p.geprueft < S.data.pruefrunde));
+const amp = (p) => (p.status === 'kaputt' && !offen(p) ? 'kaputt' : cls(p.status) === 'unk' || offen(p) ? 'unk' : 'heil');
 const uid = (p) => p + Math.random().toString(36).slice(2, 8);
 const now = () => new Date().toISOString().slice(0, 19);
 const fmtTime = (iso) => { try { return new Date(iso).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }); } catch { return iso; } };
@@ -95,6 +104,7 @@ async function load(silent) {
 function applyOp(d, op) {
   const el = op.el ? findEl(d, op.el) : null;
   switch (op.k) {
+    case 'root': d[op.f] = op.v; break;
     case 'el': if (el) el[op.f] = op.v; break;
     case 'item': { const it = el?.planen.find((p) => p.id === op.id); if (it) it[op.f] = op.v; break; }
     case 'zub': { const z = el?.zubehoer.find((p) => p.id === op.id); if (z) z[op.f] = op.v; break; }
@@ -128,7 +138,8 @@ async function flush() {
       ops.forEach((op) => op.log && d.protokoll.push({ t: now(), wer, text: op.log }));
       d.protokoll = d.protokoll.slice(-400);
       d.stand = now();
-      const msg = ops.length === 1 ? ops[0].log || 'Änderung' : `${ops.length} Änderungen (${wer})`;
+      const logs = ops.filter((o) => o.log);
+      const msg = logs.length === 1 ? logs[0].log : `${logs.length || ops.length} Änderungen (${wer})`;
       const r = await putFile(CFG.dataPath, JSON.stringify(d, null, 1), f.sha, msg.slice(0, 120));
       if (r.status === 409 || r.status === 422) continue; // jemand anderes hat gleichzeitig gespeichert -> neu versuchen
       if (r.status === 401 || r.status === 403) throw new Error('Kein Schreibrecht (Token abgelaufen?)');
@@ -154,7 +165,7 @@ window.addEventListener('beforeunload', (e) => { if (S.pending.length) { e.preve
 /* ---------- Statistik ---------- */
 function counts(el) {
   const c = { heil: 0, kaputt: 0, unk: 0, n: 0 };
-  el.planen.forEach((p) => { if (!p.status && el.typ === 'Werkzeug') return; c.n++; c[cls(p.status)]++; });
+  el.planen.forEach((p) => { if (!p.status && el.typ === 'Werkzeug') return; c.n++; c[amp(p)]++; if (!offen(p) && p.status !== '??') c.gepr = (c.gepr || 0) + 1; });
   c.zFehlt = el.zubehoer.filter((z) => z.status === 'fehlt').length;
   return c;
 }
@@ -184,7 +195,8 @@ function viewHome() {
   const typen = ['Alle', ...TYPEN.filter((t) => d.elemente.some((e) => e.typ === t)), ...[...new Set(d.elemente.map((e) => e.typ))].filter((t) => !TYPEN.includes(t))];
   const q = S.q.trim().toLowerCase();
   let tot = { heil: 0, kaputt: 0, unk: 0 };
-  d.elemente.forEach((e) => { const c = counts(e); tot.heil += c.heil; tot.kaputt += c.kaputt; tot.unk += c.unk; });
+  let gepr = 0, alle = 0;
+  d.elemente.filter(counted).forEach((e) => { const c = counts(e); tot.heil += c.heil; tot.kaputt += c.kaputt; tot.unk += c.unk; gepr += c.gepr || 0; alle += c.n; });
   const els = d.elemente.filter((e) => (S.filter === 'Alle' || e.typ === S.filter) &&
     (!q || [e.code, e.name, e.notiz, ...e.planen.flatMap((p) => [p.label, p.makel, p.bemerkung, p.typ])].join(' ').toLowerCase().includes(q)));
   const groups = {};
@@ -193,8 +205,10 @@ function viewHome() {
   <div class="summary">
     <a class="stat ok" href="#/"><b>${tot.heil}</b><span>heil</span></a>
     <a class="stat bad" href="#/kaputt"><b>${tot.kaputt}</b><span>kaputt</span></a>
-    <a class="stat unk" href="#/kaputt"><b>${tot.unk}</b><span>ungeklärt (??)</span></a>
+    <a class="stat unk" href="#/kaputt"><b>${tot.unk}</b><span>offen / unbekannt</span></a>
   </div>
+  ${d.pruefrunde ? `<div class="round"><div><b>Prüfrunde seit ${esc(fmtDate(d.pruefrunde))}</b> · ${gepr} von ${alle} geprüft</div><div class="bar"><i style="width:${alle ? Math.round((gepr / alle) * 100) : 0}%"></i></div></div>` : ''}
+  <div class="row edit-only" style="margin-bottom:10px"><button class="btn small" data-act="newRound">↻ Neue Prüfrunde starten (alles auf gelb)</button></div>
   <div class="row">
     <input class="search" id="q" type="search" placeholder="Suchen: K3, Schimmel, Öse …" value="${esc(S.q)}">
     <button class="btn edit-only" data-act="newEl">+ Element</button>
@@ -202,15 +216,15 @@ function viewHome() {
   <div class="chips">${typen.map((t) => `<button class="chip ${S.filter === t ? 'on' : ''}" data-filter="${esc(t)}">${esc(t)}</button>`).join('')}</div>
   ${Object.keys(groups).length ? '' : '<p class="muted center pad">Nichts gefunden.</p>'}
   ${Object.entries(groups).map(([t, list]) => `
-    <h2>${esc(t === 'Sonstiges' ? 'Sonstiges' : t === 'Werkzeug' ? 'Werkzeug' : t + 'n')} <span class="muted">· ${list.length}</span></h2>
+    <h2>${esc(PLURAL[t] || t)} <span class="muted">· ${list.length}</span></h2>
     <div class="grid">${list.map(card).join('')}</div>`).join('')}
   <p class="muted center" style="margin-top:30px;font-size:13px">Stand: ${esc(fmtTime(d.stand))}${editing() ? '' : ' · Zum Ändern oben auf „Bearbeiten“ tippen'}</p>`;
 }
 function card(e) {
   const c = counts(e), st = elState(c);
-  const flag = e.typ === 'Werkzeug' ? '' : `<span class="flag ${st}">${st === 'kaputt' ? c.kaputt + ' kaputt' : st === 'unk' ? '??' : 'ok'}</span>`;
-  const dots = e.typ === 'Werkzeug' ? '' : `<div class="dots">${e.planen.map((p) => `<i class="dot ${cls(p.status)}" title="${esc(p.label)}: ${esc(p.status)}"></i>`).join('')}</div>`;
-  const sub = e.typ === 'Werkzeug' ? `${e.planen.length} Positionen` : `${c.n} Planen${c.zFehlt ? ` · ${c.zFehlt} Zubehör fehlt` : ''}`;
+  const flag = !counted(e) ? '' : `<span class="flag ${st}">${st === 'kaputt' ? c.kaputt + ' kaputt' : st === 'unk' ? c.unk + ' offen' : 'ok'}</span>`;
+  const dots = e.typ === 'Werkzeug' ? '' : `<div class="dots">${e.planen.map((p) => `<i class="dot ${amp(p)}" title="${esc(p.label)}: ${esc(p.status)}"></i>`).join('')}</div>`;
+  const sub = e.typ === 'Werkzeug' ? `${e.planen.length} Positionen` : `${c.n} ${bahnWort(e)}${e.aufbewahrung ? ' · ' + esc(e.aufbewahrung) : ''}${c.zFehlt ? ` · ${c.zFehlt} Zubehör fehlt` : ''}`;
   return `<a class="card" href="#/el/${encodeURIComponent(e.id)}">${flag}<div class="code">${esc(e.code)}</div><div class="name">${esc(e.name)}</div>${dots}<div class="counts">${sub}</div></a>`;
 }
 
@@ -232,11 +246,13 @@ function viewElement(id) {
     const d = `${elD} data-id="${esc(p.id)}"`;
     const open = S.open[e.id + p.id];
     const title = werk ? `${p.menge ? esc(p.menge) + '× ' : ''}${esc(p.label)}` : esc(p.typ || 'Plane');
-    const sub = [p.info, werk ? '' : '', p.ort ? 'Ort: ' + p.ort : '', p.datum ? 'festgestellt ' + p.datum : ''].filter(Boolean).map(esc).join(' · ');
+    const sub = [p.info, p.ort ? 'Ort: ' + p.ort : '', p.geprueft ? 'geprüft ' + fmtDate(p.geprueft) : '', p.datum ? 'festgestellt ' + fmtDate(p.datum) : ''].filter(Boolean).map(esc).join(' · ');
     return `<div class="item">
       <div class="item-head">
         ${werk ? '' : `<span class="lbl">${esc(p.label || '–')}</span>`}
         <div class="item-title">${title}${sub ? `<small>${sub}</small>` : ''}</div>
+        ${ed && !STATUS.includes(p.status) && p.status ? `<span class="pill ${cls(p.status)}">${esc(p.status)}</span>` : ''}
+        ${!werk && offen(p) ? '<span class="pill unk" title="In dieser Prüfrunde noch nicht geprüft">offen</span>' : ''}
         ${ed ? seg('itemStatus', p.status, STATUS, d) : (p.status ? `<span class="pill ${cls(p.status)}">${esc(p.status)}</span>` : '')}
         <button class="mini edit-only" data-act="toggle" ${d} title="Details">${open ? '▲' : '▼'}</button>
       </div>
@@ -247,7 +263,9 @@ function viewElement(id) {
           ${fld(werk ? 'Werkzeug' : 'Bahn / Buchstabe', p.label, `data-f="label" data-k="item" ${d}`)}
           ${werk ? fld('Menge', p.menge, `data-f="menge" data-k="item" ${d}`) : fld('Bahnentyp', p.typ, `data-f="typ" data-k="item" ${d}`)}
           ${fld(werk ? 'Ausführung' : 'Eigenschaft', p.info, `data-f="info" data-k="item" ${d}`)}
-          ${fld('Festgestellt (Datum)', p.datum, `data-f="datum" data-k="item" ${d}`)}
+          ${werk ? '' : `<label class="field">Zustand (alle)<select data-f="status" data-k="item" ${d}>${ALL_ST.map((o) => `<option ${o === p.status ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>
+          <label class="field">Geprüft am<input type="date" data-f="geprueft" data-k="item" ${d} value="${esc(p.geprueft || '')}"></label>`}
+          ${fld('Festgestellt', p.datum, `data-f="datum" data-k="item" ${d}`)}
           ${fld('Aufenthaltsort', p.ort, `data-f="ort" data-k="item" ${d}`)}
           ${fld('Bemerkung', p.bemerkung, `data-f="bemerkung" data-k="item" ${d}`, { area: true, wide: true })}
           <div class="row"><button class="btn small danger" data-act="delItem" ${d}>Position löschen</button></div>` : (p.bemerkung ? `<div class="note field wide">${esc(p.bemerkung)}</div>` : '')}
@@ -267,40 +285,44 @@ function viewElement(id) {
   return `
   <a class="back" href="#/">← Übersicht</a>
   <div class="row"><div><h1>${esc(e.code)} · ${esc(e.name)}</h1>
-    <div class="muted">${esc(e.typ)}${werk ? '' : ` · ${c.n} Planen: <span class="pill heil">${c.heil} heil</span> <span class="pill kaputt">${c.kaputt} kaputt</span>${c.unk ? ` <span class="pill unk">${c.unk} ??</span>` : ''}`}</div></div></div>
+    <div class="muted">${esc(e.typ)}${werk ? '' : ` · ${c.n} ${bahnWort(e)}: <span class="pill heil">${c.heil} heil</span> <span class="pill kaputt">${c.kaputt} kaputt</span>${c.unk ? ` <span class="pill unk">${c.unk} offen</span>` : ''}`}</div></div></div>
   <div class="meta">
     ${ed ? `<div class="fields">
         ${fld('Kürzel', e.code, `data-f="code" data-k="el" ${elD}`)}
         ${fld('Name', e.name, `data-f="name" data-k="el" ${elD}`)}
         <label class="field">Art<select data-f="typ" data-k="el" ${elD}>${[...new Set([...TYPEN, e.typ])].map((t) => `<option ${t === e.typ ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
         ${werk ? '' : fld('Dach', e.dach, `data-f="dach" data-k="el" ${elD}`)}
+        ${e.typ === 'Kohte' ? `<label class="field">Aufbewahrung<select data-f="aufbewahrung" data-k="el" ${elD}>${[...new Set([...AUFB, e.aufbewahrung || ''])].map((t) => `<option value="${esc(t)}" ${t === (e.aufbewahrung || '') ? 'selected' : ''}>${esc(t || '–')}</option>`).join('')}</select></label>` : ''}
         ${fld('Notiz zum ganzen Element', e.notiz, `data-f="notiz" data-k="el" ${elD}`, { area: true, wide: true })}
       </div>` : `
+      ${e.aufbewahrung ? `<div class="kv"><b>Aufbewahrung</b>${esc(e.aufbewahrung)}</div>` : ''}
       ${e.dach ? `<div class="kv"><b>Dach</b>${esc(e.dach)}</div>` : ''}
       ${e.notiz ? `<div class="kv"><b>Notiz</b>${esc(e.notiz)}</div>` : ''}`}
     ${scans ? `<div class="muted" style="font-size:14px">📄 Handschriftliche Prüfliste: ${scans}</div>` : ''}
   </div>
-  <h2>${werk ? 'Werkzeug' : 'Planen'}</h2>
+  <h2>${bahnWort(e)}</h2>
   <div class="panel">${items || '<div class="item muted">Noch keine Positionen.</div>'}</div>
-  <div class="row edit-only" style="margin-top:10px"><button class="btn" data-act="addItem" ${elD}>+ ${werk ? 'Werkzeug' : 'Plane'} hinzufügen</button></div>
+  <div class="row edit-only" style="margin-top:10px"><button class="btn" data-act="addItem" ${elD}>+ ${werk ? 'Werkzeug' : e.typ === 'Kohte' ? 'Plane' : 'Bahn'} hinzufügen</button></div>
   ${zub || ed ? `<h2>Zubehör</h2><div class="panel">${zub || '<div class="item muted">Kein Zubehör eingetragen.</div>'}</div>
   <div class="row edit-only" style="margin-top:10px"><button class="btn" data-act="addZub" ${elD}>+ Zubehör hinzufügen</button></div>` : ''}
   <div class="row edit-only" style="margin-top:40px"><span class="spacer"></span><button class="btn small danger" data-act="delEl" ${elD}>Ganzes Element löschen</button></div>`;
 }
 
 function viewKaputt() {
-  const bad = [], unk = [], zub = [];
-  S.data.elemente.forEach((e) => {
-    const k = e.planen.filter((p) => p.status === 'kaputt'), u = e.planen.filter((p) => p.status === '??'), z = e.zubehoer.filter((x) => x.status === 'fehlt');
-    if (k.length) bad.push([e, k]); if (u.length) unk.push([e, u]); if (z.length) zub.push([e, z]);
+  const bad = [], unk = [], zub = [], weg = [];
+  S.data.elemente.filter(counted).forEach((e) => {
+    const k = e.planen.filter((p) => p.status === 'kaputt'), u = e.planen.filter((p) => cls(p.status) === 'unk' || offen(p)), z = e.zubehoer.filter((x) => x.status === 'fehlt');
+    const w = e.planen.filter((p) => ['in Reparatur', 'ausgeliehen', 'Lager'].includes(p.status));
+    if (k.length) bad.push([e, k]); if (u.length) unk.push([e, u]); if (z.length) zub.push([e, z]); if (w.length) weg.push([e, w]);
   });
   const block = (list, fn) => list.map(([e, its]) => `<div class="list-el"><h3><a href="#/el/${encodeURIComponent(e.id)}">${esc(e.code)} · ${esc(e.name)}</a></h3>
     <div class="panel" style="margin-top:6px">${its.map(fn).join('')}</div></div>`).join('') || '<p class="muted">Nichts 🎉</p>';
-  const it = (p) => `<div class="item"><div class="item-head"><span class="lbl">${esc(p.label || '–')}</span><div class="item-title">${esc(p.makel || '(kein Kommentar)')}<small>${esc([p.typ, p.ort, p.bemerkung].filter(Boolean).join(' · '))}</small></div></div></div>`;
+  const it = (p) => `<div class="item"><div class="item-head"><span class="lbl">${esc(p.label || '–')}</span><div class="item-title">${esc(p.makel || (p.status === 'kaputt' ? '(kein Kommentar)' : p.status === '??' ? 'Zustand unbekannt' : offen(p) ? 'noch nicht geprüft' : p.status))}<small>${esc([p.typ, p.ort, p.bemerkung].filter(Boolean).join(' · '))}</small></div></div></div>`;
   const n = bad.reduce((a, [, x]) => a + x.length, 0);
   return `<h1>Kaputt-Liste</h1><p class="muted">${n} kaputte Planen – praktisch zum Flicken und Nachbestellen.</p>
     <div class="row"><button class="btn small" data-act="csv">⬇︎ Alles als CSV (Excel)</button><button class="btn small" onclick="print()">Drucken</button></div>
-    <h2>Kaputt</h2>${block(bad, it)}<h2>Ungeklärt (??)</h2>${block(unk, it)}
+    <h2>Kaputt</h2>${block(bad, it)}<h2>Offen: unbekannt oder noch nicht geprüft</h2>${block(unk, it)}
+    <h2>In Reparatur / ausgeliehen / Lager</h2>${block(weg, (p) => it({ ...p, makel: p.status + (p.makel ? ': ' + p.makel : '') }))}
     <h2>Fehlendes Zubehör</h2>${block(zub, (z) => `<div class="item"><div class="item-title">${esc(z.name)}${z.soll ? ` (Soll ${esc(z.soll)})` : ''}<small>${esc(z.notiz)}</small></div></div>`)}`;
 }
 function viewScans() {
@@ -377,26 +399,26 @@ function askNewEl() {
     <label class="field">Art<select name="typ">${TYPEN.map((t) => `<option>${t}</option>`).join('')}</select></label>
     <label class="field">Kürzel<input name="code" required placeholder="z. B. K11, J7"></label>
     <label class="field">Name<input name="name" placeholder="z. B. Kohte 11"></label>
-    <label class="field">Planen anlegen (Buchstaben, mit Komma)<input name="planen" value="a, b, c, d"></label>
+    <label class="field">Planen/Bahnen anlegen (Buchstaben, mit Komma)<input name="planen" value="a, b, c, d, e"></label>
     <div class="err-text"></div>
     <div class="actions"><button class="btn ghost" value="cancel" formnovalidate>Abbrechen</button><button class="btn primary" value="ok">Anlegen</button></div>`,
   (fd) => {
     const code = fd.get('code').trim();
     if (S.data.elemente.some((e) => e.code.toLowerCase() === code.toLowerCase())) throw new Error('Das Kürzel gibt es schon.');
     const typ = fd.get('typ');
-    const el = { id: code.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + uid(''), code, name: fd.get('name').trim() || code, typ, notiz: '', dach: '', planen: [], zubehoer: [] };
+    const el = { id: code.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + uid(''), code, name: fd.get('name').trim() || code, typ, notiz: '', dach: '', aufbewahrung: '', planen: [], zubehoer: [] };
     fd.get('planen').split(',').map((s) => s.trim()).filter(Boolean).forEach((l) => el.planen.push(newItem(l, typ)));
     if (typ === 'Kohte') ['Kästchen', 'Drache passt', 'T-Eisen', 'Tampen', 'Flöcke', 'Seil'].forEach((n, i) => el.zubehoer.push({ id: uid('z'), name: n, soll: ['', '', '8', '8', '8', '1'][i], status: '??', notiz: '' }));
     change({ k: 'addEl', v: el }, `${code} neu angelegt`);
     location.hash = '#/el/' + encodeURIComponent(el.id);
   });
 }
-const newItem = (label, typ) => ({ id: uid('p'), label, typ: typ === 'Kohte' ? 'Plane' : '', info: '', status: typ === 'Werkzeug' ? '' : '??', makel: '', datum: '', ort: '', bemerkung: '', menge: '' });
+const newItem = (label, typ) => ({ id: uid('p'), label, typ: typ === 'Kohte' ? (label === 'e' ? 'Drache' : 'Plane') : '', info: '', status: typ === 'Werkzeug' ? '' : '??', geprueft: '', makel: '', datum: '', ort: '', bemerkung: '', menge: '' });
 
 /* ---------- CSV ---------- */
 function csv() {
-  const rows = [['Element', 'Name', 'Art', 'Bahn', 'Bahnentyp', 'Eigenschaft', 'Menge', 'Zustand', 'Makel', 'Festgestellt', 'Aufenthaltsort', 'Bemerkung']];
-  S.data.elemente.forEach((e) => e.planen.forEach((p) => rows.push([e.code, e.name, e.typ, p.label, p.typ, p.info, p.menge, p.status, p.makel, p.datum, p.ort, p.bemerkung])));
+  const rows = [['Element', 'Name', 'Art', 'Aufbewahrung', 'Bahn', 'Bahnentyp', 'Eigenschaft', 'Menge', 'Zustand', 'Geprüft am', 'Makel', 'Festgestellt', 'Aufenthaltsort', 'Bemerkung']];
+  S.data.elemente.forEach((e) => e.planen.forEach((p) => rows.push([e.code, e.name, e.typ, e.aufbewahrung, p.label, p.typ, p.info, p.menge, p.status, fmtDate(p.geprueft), p.makel, p.datum, p.ort, p.bemerkung])));
   const text = '﻿' + rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
@@ -412,7 +434,11 @@ document.addEventListener('click', (ev) => {
   const E = el && findEl(S.data, el);
   const lbl = (x) => `${E?.code} ${x?.label ?? x?.name ?? ''}`.trim();
   switch (act) {
-    case 'itemStatus': { const p = E.planen.find((x) => x.id === id); const nv = p.status === v && E.typ === 'Werkzeug' ? '' : v; if (p.status !== nv) change({ k: 'item', el, id, f: 'status', v: nv }, `${lbl(p)}: Zustand → ${nv || '–'}`); render(); break; }
+    case 'itemStatus': { const p = E.planen.find((x) => x.id === id); const nv = p.status === v && E.typ === 'Werkzeug' ? '' : v;
+      if (p.status !== nv) change({ k: 'item', el, id, f: 'status', v: nv }, `${lbl(p)}: Zustand → ${nv || '–'}`);
+      if (E.typ !== 'Werkzeug' && nv !== '??' && p.geprueft !== today()) change({ k: 'item', el, id, f: 'geprueft', v: today() }, p.status === nv ? `${lbl(p)}: geprüft (${nv})` : '');
+      render(); break; }
+    case 'newRound': if (confirm('Neue Prüfrunde ab heute starten? Dann sind alle Teile gelb (offen), bis sie neu geprüft sind. Der letzte Zustand bleibt erhalten.')) { change({ k: 'root', f: 'pruefrunde', v: today() }, `Neue Prüfrunde gestartet (${fmtDate(today())})`); render(); } break;
     case 'zubStatus': { const z = E.zubehoer.find((x) => x.id === id); if (z.status !== v) change({ k: 'zub', el, id, f: 'status', v }, `${lbl(z)}: ${v}`); render(); break; }
     case 'toggle': S.open[el + id] = !S.open[el + id]; render(); break;
     case 'addItem': { const used = E.planen.map((p) => p.label); const next = E.typ === 'Werkzeug' ? 'Neues Werkzeug' : ('abcdefghijklmnopqrstuvwxyz'.split('').find((c) => !used.includes(c)) || '?'); const it = newItem(next, E.typ); change({ k: 'addItem', el, v: it }, `${E.code}: ${next} hinzugefügt`); S.open[el + it.id] = true; render(); break; }
@@ -432,10 +458,11 @@ document.addEventListener('change', (ev) => {
   const obj = k === 'el' ? E : k === 'item' ? E.planen.find((p) => p.id === id) : E.zubehoer.find((z) => z.id === id);
   const v = t.value.trim();
   if (!obj || (obj[f] ?? '') === v) return;
-  const names = { makel: 'Makel', label: 'Bahn', typ: 'Typ', info: 'Eigenschaft', datum: 'Festgestellt', ort: 'Ort', bemerkung: 'Bemerkung', menge: 'Menge', notiz: 'Notiz', name: 'Name', code: 'Kürzel', dach: 'Dach', soll: 'Soll' };
+  if (f === 'status' && v !== '??' && E.typ !== 'Werkzeug') change({ k, el, id, f: 'geprueft', v: today() }, '');
+  const names = { status: 'Zustand', geprueft: 'Geprüft am', aufbewahrung: 'Aufbewahrung', makel: 'Makel', label: 'Bahn', typ: 'Typ', info: 'Eigenschaft', datum: 'Festgestellt', ort: 'Ort', bemerkung: 'Bemerkung', menge: 'Menge', notiz: 'Notiz', name: 'Name', code: 'Kürzel', dach: 'Dach', soll: 'Soll' };
   const who = k === 'el' ? E.code : `${E.code} ${obj.label ?? obj.name}`;
   change({ k, el, id, f, v }, `${who}: ${names[f] || f} → „${v.slice(0, 60)}“`);
-  if (f === 'typ' || f === 'code' || f === 'label') render();
+  if (['typ', 'code', 'label', 'status', 'geprueft', 'aufbewahrung'].includes(f)) render();
 });
 document.addEventListener('input', (ev) => { if (ev.target.id === 'q') { S.q = ev.target.value; const pos = ev.target.selectionStart; render(); const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); } });
 $('#lockBtn').addEventListener('click', () => {

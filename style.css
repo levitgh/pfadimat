@@ -58,6 +58,8 @@ h1{font-size:26px;margin:4px 0 2px;letter-spacing:-.02em} h2{font-size:18px;marg
 .pill.kaputt,.flag.kaputt{background:var(--bad-bg);color:var(--bad)}
 .pill.unk,.flag.unk{background:var(--unk-bg);color:var(--unk)}
 .pill.da{background:var(--ok-bg);color:var(--ok)} .pill.fehlt{background:var(--bad-bg);color:var(--bad)}
+.round{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
 .back{display:inline-block;margin-bottom:8px;text-decoration:none;font-weight:600}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
 .item{padding:12px 14px;border-top:1px solid var(--line)}
